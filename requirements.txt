@@ -1,0 +1,10 @@
+networkx
+numpy
+scipy
+pandas
+powerlaw
+python-louvain
+matplotlib
+seaborn
+statsmodels
+tqdm
