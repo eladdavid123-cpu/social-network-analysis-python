@@ -23,4 +23,5 @@ Implementation of graph generation, statistical network testing, community detec
 ## Getting Started
 ```bash
 pip install -r requirements.txt
-python examples/run_demos.py
+python -m examples.run_demos
+```
