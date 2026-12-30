@@ -32,9 +32,12 @@ def community_detector(algorithm_name, network, most_valualble_edge=None):
         )
 
         best_modularity = float("-inf")
-        best_partition = [list(c) for c in next(comp, [list(network.nodes())])]
+        best_partition = [list(network.nodes())]
 
         for communities in comp:
+            if network.number_of_edges() == 0:  # modularity is undefined without edges
+                best_partition = [list(c) for c in communities]
+                break
             partition = [list(c) for c in communities]
             modularity = float(nx.community.modularity(network, partition))
             if modularity > best_modularity:

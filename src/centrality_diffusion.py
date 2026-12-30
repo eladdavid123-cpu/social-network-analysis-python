@@ -29,16 +29,19 @@ def single_step_voucher(network):
 
 
 def multiple_steps_voucher(network):
-    """Return the node that minimizes the maximum shortest-path distance across the graph."""
+    """Return the node that reaches the most nodes, in the fewest steps."""
     if network.number_of_nodes() == 0:
         return None
 
     best_node = None
+    best_reach = 0
     best_max_dist = float("inf")
     for node in network.nodes():
         lengths = nx.single_source_shortest_path_length(network, node)
-        max_dist = max(lengths.values()) if lengths else float("inf")
-        if max_dist < best_max_dist:
+        reach = len(lengths)
+        max_dist = max(lengths.values())
+        if reach > best_reach or (reach == best_reach and max_dist < best_max_dist):
+            best_reach = reach
             best_max_dist = max_dist
             best_node = node
     return best_node

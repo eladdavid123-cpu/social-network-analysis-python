@@ -13,10 +13,16 @@ def random_networks_generator(n, p, num_networks=1, directed=False, seed=42):
 
 
 def network_stats(network):
+    """Return degree, component and path statistics.
+
+    In a directed graph the degree is in-degree plus out-degree. Components and
+    path lengths ignore edge direction (weakly connected components).
+    """
     degrees = [d for _, d in network.degree()]
-    components = list(nx.connected_components(network))
+    undirected = network.to_undirected() if network.is_directed() else network
+    components = list(nx.connected_components(undirected))
     lcc_nodes = max(components, key=len)
-    lcc = network.subgraph(lcc_nodes).copy()
+    lcc = undirected.subgraph(lcc_nodes).copy()
 
     stats_dict = {
         "degrees_avg": float(np.mean(degrees)),
@@ -50,7 +56,9 @@ def networks_avg_stats(networks):
 def rand_net_hypothesis_testing(network, theoretical_p, alpha=0.05):
     num_nodes = network.number_of_nodes()
     num_edges = network.number_of_edges()
-    max_edges = num_nodes * (num_nodes - 1) / 2
+    max_edges = num_nodes * (num_nodes - 1)
+    if not network.is_directed():
+        max_edges /= 2
     mean = theoretical_p * max_edges
     std = (max_edges * theoretical_p * (1 - theoretical_p)) ** 0.5
 
